@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KMAP Studios — Roblox Engineering & Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050505;
+      --surface-deep: #070707;
+      --surface-main: #0e0e0e;
+      --text-pure: #ffffff;
+      --text-main: #dedad3;
+      --text-muted: #8a857d;
+      --text-dark: #423f3a;
+      --border-subtle: rgba(255,255,255,0.035);
+      --border-main: rgba(255,255,255,0.08);
+      --border-focus: rgba(255,255,255,0.25);
+      --gold: #c8a96e;
+      --gold-dim: rgba(200,169,110,0.09);
+      --gold-border: rgba(200,169,110,0.22);
+      --radius: 4px;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.006) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.006) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    ::selection { background: var(--gold); color: #000; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #222; border-radius: var(--radius); }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── HEADER & NAVIGATION ── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(5,5,5,0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-main);
+      padding: 0 4rem;
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-pure);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .logo img { height: 30px; width: auto; display: block; }
+    .logo span { color: var(--gold); }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+    nav a:hover, nav a.active { color: var(--text-pure); }
+    .nav-cta {
+      background: var(--gold-dim);
+      color: var(--gold) !important;
+      border: 1px solid var(--gold-border);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--gold); color: #000 !important; }
+
+    /* ── HERO ── */
+    .hero-section {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://i.imgur.com/LOyhY57.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.2);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #050505 10%, rgba(5,5,5,0.5) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .studio-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-pure);
+      margin-bottom: 1.5rem;
+      max-width: 950px;
+    }
+    .hero-content h1 em { font-style: normal; color: var(--gold); }
+    .hero-content > p {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-primary { background: var(--gold); color: #000; border: 1px solid var(--gold); }
+    .btn-primary:hover { background: #e3c384; border-color: #e3c384; transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: var(--text-pure); border: 1px solid var(--border-main); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: var(--border-focus); }
+
+    /* ── SECTION STRUCTURES ── */
+    .section-wrapper { padding: 8rem 4rem; border-top: 1px solid var(--border-subtle); }
+    .section-wrapper.alt-bg { background: var(--surface-deep); }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 4.5rem; }
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-pure);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .section-description { font-size: 1rem; color: var(--text-muted); max-width: 650px; }
+
+    /* ── DISCLAIMER BOX ── */
+    .disclaimer-box {
+      background: rgba(200, 169, 110, 0.03);
+      border-left: 3px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .disclaimer-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .disclaimer-box p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* ── STUDIO CAPABILITIES ── */
+    .services-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .service-block {
+      background: var(--surface-main);
+      border: 1px solid var(--border-main);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+    }
+    .service-block h3 { font-size: 1.4rem; font-weight: 700; color: var(--text-pure); margin-bottom: 0.5rem; }
+    .service-tagline { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); margin-bottom: 1.5rem; display: block; }
+    .service-explanation { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    .specs-table { width: 100%; border-collapse: collapse; }
+    .specs-table td { padding: 1rem 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; vertical-align: top; }
+    .specs-table tr:last-child td { border-bottom: none; }
+    .specs-table td.label { color: var(--text-pure); font-weight: 600; width: 35%; padding-right: 1rem; }
+    .specs-table td.value { color: var(--text-main); }
+
+    /* ── VIDEO SHOWCASE GRID ── */
+    .video-showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .video-element {
+      background: var(--surface-main);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: block;
+      transition: all 0.2s ease;
+    }
+    .video-element:hover { transform: translateY(-4px); border-color: var(--border-focus); }
+    .video-viewport { aspect-ratio: 16/9; background: #000; overflow: hidden; position: relative; }
+    .video-viewport img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.75; transition: opacity 0.3s; }
+    .video-element:hover .video-viewport img { opacity: 0.95; }
+    .video-meta-block { padding: 1.25rem; }
+    .video-title-text { font-size: 0.95rem; font-weight: 600; color: var(--text-pure); margin-bottom: 0.25rem; }
+    .video-link-indicator { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); }
+
+    /* ── PORTFOLIO GALLERY ── */
+    .gallery-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .gallery-cell {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-main);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius);
+      height: 320px;
+    }
+    .gallery-cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.8; transition: all 0.4s ease; }
+    .gallery-cell:hover img { transform: scale(1.02); opacity: 1; }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(5,5,5,0.95) 20%, transparent 100%);
+      padding: 2rem 1.25rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .gallery-caption-name { font-size: 0.9rem; font-weight: 600; color: var(--text-pure); }
+    .gallery-caption-id { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); }
+
+    /* ── COMMISSION TERMS ── */
+    .clauses-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .clause-box { background: var(--surface-main); border: 1px solid var(--border-main); padding: 2.25rem; border-radius: var(--radius); }
+    .clause-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+    .clause-box h4 { font-size: 1.05rem; font-weight: 600; color: var(--text-pure); margin-bottom: 0.75rem; }
+    .clause-box p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── CONTACT SECTION ── */
+    .comms-layout { display: grid; grid-template-columns: 1fr 360px; gap: 4rem; align-items: center; }
+    .comms-left h2 { font-size: 2.2rem; font-weight: 700; color: var(--text-pure); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .comms-left h2 em { font-style: normal; color: var(--gold); }
+    .comms-left p { font-size: 1.05rem; color: var(--text-main); margin-bottom: 1.5rem; max-width: 550px; }
+    .comms-spec-footer { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; }
+
+    .comms-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .action-node {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--surface-main);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .action-node:hover { border-color: var(--gold); background: #111; }
+    .action-label { font-weight: 600; color: var(--text-pure); }
+    .action-trigger {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .action-copied-popup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .action-node.copied .action-copied-popup { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 4rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      color: var(--text-pure);
+      font-size: 0.9rem;
+    }
+    .footer-identity img { height: 22px; width: auto; opacity: 0.85; }
+    footer span:last-child { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      header { padding: 0 2rem; }
+      .nav-container { height: 65px; }
+      nav { display: none; }
+      .hero-section { padding: 6rem 2rem 4rem; min-height: auto; }
+      .section-wrapper { padding: 5rem 2rem; }
+      .services-split { grid-template-columns: 1fr; gap: 2rem; }
+      .video-showcase-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .gallery-wrap { grid-template-columns: 1fr; gap: 1rem; }
+      .gallery-cell { height: 240px; }
+      .clauses-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .comms-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .comms-actions { width: 100%; max-width: 400px; }
+      footer { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <img src="https://i.imgur.com/2zZtjrE.png" alt="KMAP Studios">
+      KMAP <span>Studios</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#engineering">Scripting</a></li>
+        <li><a href="#architecture">Building</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#contact" class="nav-cta">Order a Commission</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="studio-tagline">Roblox Dev Commissions</span>
+      <h1>Advanced systems, custom architecture, and <em>worlds built exactly to your brief.</em></h1>
+      <p>KMAP Studios handles high-end Luau programming and environmental design for Roblox projects. When you need complex mechanics or heavy structural building that standard dev teams don't have the skill to pull off, we deliver.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Hire Us Now</a>
+        <a href="#architecture" class="btn btn-secondary">See Our Work ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section-wrapper alt-bg" id="services">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-meta">01 / Capabilities</span>
+        <h2 class="section-title">What We Build</h2>
+        <p class="section-description">We focus on two core specialities and make sure they are delivered flawlessly. No filler projects, no half-baked results.</p>
+      </div>
+
+      <div class="disclaimer-box">
+        <h4>Why Hire KMAP?</h4>
+        <p>The Roblox commission market is crowded with hobbyists who hit a wall the moment a project requires actual engineering or complex architecture. We exist to bridge that gap. We take on the advanced scripting and structural builds that other teams simply lack the technical skill to execute.</p>
+      </div>
+
+      <div class="services-split">
+        <div class="service-block">
+          <h3>Advanced Programming</h3>
+          <span class="service-tagline">Scope // Luau Engineering & Backend Systems</span>
+          <p class="service-explanation">We build production-ready systems from scratch. No bloated plugins or reliance on free models—just clean, custom Luau engineered for your game's specific mechanics.</p>
+          <table class="specs-table">
+            <tr>
+              <td class="label">Backend Systems</td>
+              <td class="value">Secure datastores, robust player profile saving, inventory tracking, and fully server-authoritative game logic.</td>
+            </tr>
+            <tr>
+              <td class="label">Gameplay Logic</td>
+              <td class="value">Responsive client-side predictions, clean raycast handlers, weapon/combat logic, and modular game loops.</td>
+            </tr>
+            <tr>
+              <td class="label">Networking</td>
+              <td class="value">Powered by <strong>Gospel</strong> — our own custom networking framework, built to stay minimal, lightweight, and fast over the life of a project.</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="service-block">
+          <h3>Map & Level Design</h3>
+          <span class="service-tagline">Scope // High-Fidelity Worlds & Layouts</span>
+          <p class="service-explanation">We build for scale and immersion. Every map is designed with tight geometry, intentional layouts, and environment design that complements your core gameplay loop.</p>
+          <table class="specs-table">
+            <tr>
+              <td class="label">Style Range</td>
+              <td class="value">We work across any aesthetic—from detailed industrial interiors to sprawling stylized landscapes. No default themes forced on your project.</td>
+            </tr>
+            <tr>
+              <td class="label">Optimization</td>
+              <td class="value">Smart part efficiency, intentional mesh usage, and proper instancing setups are handled natively as we build.</td>
+            </tr>
+            <tr>
+              <td class="label">Standards</td>
+              <td class="value">Clean wireframes, seamless geometry alignment, and maps that are structured around player pathways and exploration lines.</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS DEMONSTRATION -->
+  <section class="section-wrapper" id="engineering">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-meta">02 / Scripting Showcases</span>
+        <h2 class="section-title">Systems in Action</h2>
+        <p class="section-description">Real footage of frameworks and mechanics we have programmed and deployed—no mockups or faked clips.</p>
+      </div>
+
+      <div class="video-showcase-grid">
+        <a class="video-element" href="https://youtu.be/v7E3tBDjvcs" target="_blank" rel="noopener">
+          <div class="video-viewport">
+            <img src="https://img.youtube.com/vi/v7E3tBDjvcs/maxresdefault.jpg" alt="Character Animation Framework">
+          </div>
+          <div class="video-meta-block">
+            <h4 class="video-title-text">Character Animation Framework</h4>
+            <div class="video-link-indicator">Watch Showcase ↗</div>
+          </div>
+        </a>
+
+        <a class="video-element" href="https://youtu.be/PfPhaK2b7TI" target="_blank" rel="noopener">
+          <div class="video-viewport">
+            <img src="https://img.youtube.com/vi/PfPhaK2b7TI/maxresdefault.jpg" alt="Combat Pipeline">
+          </div>
+          <div class="video-meta-block">
+            <h4 class="video-title-text">Server-Side Combat Engine</h4>
+            <div class="video-link-indicator">Watch Showcase ↗</div>
+          </div>
+        </a>
+
+        <a class="video-element" href="https://youtu.be/ZvE0xTjE1n4" target="_blank" rel="noopener">
+          <div class="video-viewport">
+            <img src="https://img.youtube.com/vi/ZvE0xTjE1n4/maxresdefault.jpg" alt="Kinematic Module">
+          </div>
+          <div class="video-meta-block">
+            <h4 class="video-title-text">Kinematic Movement Controller</h4>
+            <div class="video-link-indicator">Watch Showcase ↗</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD GALLERY -->
+  <section class="section-wrapper alt-bg" id="architecture">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-meta">03 / Building Showcases</span>
+        <h2 class="section-title">Map Portfolio</h2>
+        <p class="section-description">Actual project screenshots showing the layout density and architectural styling we deliver.</p>
+      </div>
+
+      <div class="gallery-wrap">
+        <div class="gallery-cell">
+          <img src="https://i.imgur.com/LOyhY57.jpg" alt="Open World Map">
+          <div class="gallery-caption">
+            <span class="gallery-caption-name">Open World Terrain</span>
+            <span class="gallery-caption-id">PORTFOLIO // 01</span>
+          </div>
+        </div>
+        <div class="gallery-cell">
+          <img src="https://i.imgur.com/MgNNeUY.jpg" alt="Structural Framework">
+          <div class="gallery-caption">
+            <span class="gallery-caption-name">Sci-Fi Framework</span>
+            <span class="gallery-caption-id">PORTFOLIO // 02</span>
+          </div>
+        </div>
+        <div class="gallery-cell">
+          <img src="https://i.imgur.com/cCSMQ1X.jpg" alt="Interior Layout">
+          <div class="gallery-caption">
+            <span class="gallery-caption-name">Detailed Interior Hub</span>
+            <span class="gallery-caption-id">PORTFOLIO // 03</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="section-wrapper" id="terms">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-meta">04 / How We Work</span>
+        <h2 class="section-title">Commission Terms</h2>
+        <p class="section-description">Fair, upfront rules that keep project scope clear and pipelines moving forward without surprises.</p>
+      </div>
+
+      <div class="clauses-grid">
+        <div class="clause-box">
+          <span class="clause-num">01</span>
+          <h4>Payment Methods</h4>
+          <p>We work exclusively through <strong>PayPal USD invoices</strong>. We do not accept Robux, crypto, gift cards, or revenue shares. Serious buyers only.</p>
+        </div>
+        <div class="clause-box">
+          <span class="clause-num">02</span>
+          <h4>Deposits & Handover</h4>
+          <p>An upfront deposit is required to lock your project into our schedule, with the remaining balance due upon completion. Code files, assets, and full <code>.rbxl</code> scenes are delivered immediately after the final invoice clears.</p>
+        </div>
+        <div class="clause-box">
+          <span class="clause-num">03</span>
+          <h4>Animations & Extras</h4>
+          <p>Our main operations are programming and map design. We can produce custom animations if your specific order requests them, but this must be brought up and accounted for during our initial consultation.</p>
+        </div>
+        <div class="clause-box">
+          <span class="clause-num">04</span>
+          <h4>Out of Scope</h4>
+          <p>We do not handle UI/UX design, 2D vector asset art, music/SFX, or community marketing materials. Please have these prepared beforehand or sourced separately before we begin our scope of work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section-wrapper alt-bg" id="contact">
+    <div class="section-inner">
+      <div class="comms-layout">
+        <div class="comms-left">
+          <h2>Ready to book a <em>Commission?</em></h2>
+          <p>Reach out directly via Discord or follow our social links. Drop your project brief, preferred timeline, and allocated budget, and we'll review the scope.</p>
+          <div class="comms-spec-footer">
+            PAYMENT // PayPal Only (USD Invoices)<br>
+            AVAILABILITY // Open (Inquire for current queue spots)
+          </div>
+        </div>
+        <div class="comms-actions">
+
+          <div class="action-node" onclick="copyHandle(this, 'jubileuv2')">
+            <span class="action-label">Discord (Lead Developer)</span>
+            <span class="action-trigger">COPY jubileuv2 ↗</span>
+            <div class="action-copied-popup">Copied username!</div>
+          </div>
+
+          <div class="action-node" onclick="copyHandle(this, 'hereliesruby')">
+            <span class="action-label">Discord (Lead Builder)</span>
+            <span class="action-trigger">COPY hereliesruby ↗</span>
+            <div class="action-copied-popup">Copied username!</div>
+          </div>
+
+          <a href="https://x.com/StudiosKMAP" target="_blank" rel="noopener" class="action-node">
+            <span class="action-label">X / Twitter</span>
+            <span class="action-trigger">@StudiosKMAP ↗</span>
+          </a>
+
+          <a href="https://www.youtube.com/@studioskmap" target="_blank" rel="noopener" class="action-node">
+            <span class="action-label">YouTube Channel</span>
+            <span class="action-trigger">View Showcases ↗</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-identity">
+      <img src="https://i.imgur.com/2zZtjrE.png" alt="KMAP Studios">
+      KMAP Studios — Roblox Scripting & Building Commissions
+    </span>
+    <span>© 2026 All Rights Reserved. Not affiliated with Roblox Corporation.</span>
+  </div>
+</footer>
+
+<script>
+  const HeaderEl = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      HeaderEl.style.background = 'rgba(5,5,5,0.96)';
+      HeaderEl.style.padding = '0 3rem';
+    } else {
+      HeaderEl.style.background = 'rgba(5,5,5,0.8)';
+      HeaderEl.style.padding = '0 4rem';
+    }
+  }, {passive: true});
+
+  function copyHandle(El, Text) {
+    navigator.clipboard.writeText(Text).then(() => {
+      El.classList.add('copied');
+      setTimeout(() => El.classList.remove('copied'), 1800);
+    });
+  }
+</script>
+</body>
+</html>
